@@ -1,16 +1,20 @@
 class Solution {
     public void moveZeroes(int[] nums) {
-        // first put all non - zero elements at the starting of the array 
-        int NonZer0 = 0;
-        for(int i = 0 ; i < nums.length; i++){
-            if(nums[i] != 0){
-                nums[NonZer0] = nums[i];
-                NonZer0++;
+        int zeroes = 0;
+        int n = nums.length;
+        for(int i = 0; i < n; i++){
+            if(nums[i] == 0){
+                zeroes++;
             }
         }
-
-        // now put all the zeroes after the NonZer0
-        for(int i = NonZer0; i < nums.length; i++){
+        int temp = 0;
+        for(int i = 0; i < n; i++){
+            if(nums[i] != 0){
+                nums[temp] = nums[i]; 
+                temp++;
+            }
+        }
+        for(int i = temp; i < n; i++){
             nums[i] = 0;
         }
     }
