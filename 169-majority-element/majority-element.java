@@ -1,13 +1,13 @@
 class Solution {
     public int majorityElement(int[] nums) {
+        int n = nums.length;
         int ele = -1;
         int count = 0;
-        int n = nums.length;
         for(int i = 0; i < n; i++){
             if(count == 0){
                 ele = nums[i];
                 count++;
-            }else if(nums[i] == ele){
+            }else if(ele == nums[i]){
                 count++;
             }else{
                 count--;
@@ -21,7 +21,8 @@ class Solution {
         }
         if(temp > n/2){
             return ele;
+        }else{
+            return -1;
         }
-        return -1;
     }
 }
